@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(
+        circle at top,
+        #42205f,
+        #160c35 55%,
+        #050713
+    );
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px 12px;
+}
+
+/* MAIN CARD */
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,215,130,0.3);
+    box-shadow: 0 15px 60px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+/* TITLE */
+
+.small-title {
+    color: #f9d995;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.year {
+    font-size: clamp(75px, 20vw, 125px);
+    font-weight: 900;
+    background: linear-gradient(
+        #fff9d6,
+        #ffd36b,
+        #b9772d,
+        #ffe6a3
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #ffba5577);
+    animation: glow 2s infinite alternate;
+}
+
+h1 {
+    color: #ffe7b0;
+    font-size: clamp(25px, 7vw, 38px);
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #f0e0f7;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+button {
+    background: linear-gradient(
+        120deg,
+        #fff0b9,
+        #e9b85e
+    );
+    color: #43240c;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #ffca6b55;
+    transition: transform 0.3s;
+    min-height: 48px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* SURPRISE */
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+    animation: appear 0.8s ease;
+}
+
+.surprise-title {
+    color: #ffe3a6;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* TEDDY BEAR */
+
+.teddy {
+    position: relative;
+    width: 240px;
+    height: 340px;
+    margin: 20px auto;
+    animation: teddyMove 3s infinite ease-in-out;
+}
+
+/* EARS */
+
+.ear {
+    position: absolute;
+    top: 82px;
+    width: 64px;
+    height: 67px;
+    border-radius: 50%;
+    background: #d39a67;
+    border: 13px solid #a66c43;
+    z-index: 1;
+}
+
+.ear.left {
+    left: 20px;
+}
+
+.ear.right {
+    right: 20px;
+}
+
+/* BODY */
+
+.torso {
+    position: absolute;
+    top: 203px;
+    left: 45px;
+    width: 150px;
+    height: 115px;
+    background: #bc7b4d;
+    border-radius: 48%;
+    z-index: 2;
+}
+
+.tummy {
+    width: 98px;
+    height: 87px;
+    margin: 15px auto;
+    background: #efd0a8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #f57e98;
+    font-size: 36px;
+}
+
+/* ARMS */
+
+.arm {
+    position: absolute;
+    top: 215px;
+    width: 58px;
+    height: 91px;
+    border-radius: 50%;
+    background: #c68a57;
+    z-index: 3;
+}
+
+.arm.left {
+    left: 18px;
+    transform: rotate(27deg);
+}
+
+.arm.right {
+    right: 18px;
+    transform: rotate(-27deg);
+}
+
+/* FEET */
+
+.feet {
+    position: absolute;
+    top: 291px;
+    width: 75px;
+    height: 46px;
+    background: #a96d44;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.feet.left {
+    left: 25px;
+}
+
+.feet.right {
+    right: 25px;
+}
+
+/* HEAD */
+
+.head {
+    position: absolute;
+    top: 89px;
+    left: 40px;
+    width: 160px;
+    height: 145px;
+    border-radius: 49%;
+    background: #cb8e5b;
+    box-shadow: inset -12px -9px #b97b4b;
+    z-index: 5;
+}
+
+/* EYES */
+
+.eyes {
+    position: absolute;
+    top: 55px;
+    width: 13px;
+    height: 17px;
+    background: #322018;
+    border-radius: 50%;
+}
+
+.eyes.left {
+    left: 43px;
+}
+
+.eyes.right {
+    right: 43px;
+}
+
+/* CHEEKS */
+
+.cheek {
+    position: absolute;
+    top: 92px;
+    width: 24px;
+    height: 12px;
+    background: #e9918d88;
+    border-radius: 50%;
+}
+
+.cheek.left {
+    left: 15px;
+}
+
+.cheek.right {
+    right: 15px;
+}
+
+/* TEDDY FACE */
+
+.snout {
+    position: absolute;
+    top: 82px;
+    left: 46px;
+    width: 68px;
+    height: 51px;
+    background: #f6d9b5;
+    border-radius: 50%;
+}
+
+.nose {
+    width: 21px;
+    height: 14px;
+    background: #55362b;
+    border-radius: 50%;
+    margin: 7px auto 0;
+}
+
+.mouth {
+    color: #55362b;
+    font-size: 28px;
+    line-height: 20px;
+}
+
+/* PARTY HAT */
+
+.hat {
+    position: absolute;
+    top: 6px;
+    left: 58px;
+    width: 124px;
+    height: 102px;
+    background: linear-gradient(
+        115deg,
+        #ff75a5,
+        #ac46cb
+    );
+    clip-path: polygon(
+        50% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 17px;
+}
+
+.hat span {
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: white;
+    text-shadow: 0 1px 3px #56214c;
+}
+
+.pom {
+    position: absolute;
+    top: 0;
+    left: 110px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffe8a1;
+    z-index: 8;
+}
+
+/* WISH MESSAGE */
+
+.wish {
+    color: #ffe3a6;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.wish small {
+    color: #f4e4f8;
+    font-size: 15px;
+}
+
+/* STARS */
+
+.star {
+    position: fixed;
+    color: #ffd76d;
+    font-size: 25px;
+    animation: sparkle 3s infinite alternate;
+    pointer-events: none;
+}
+
+.star:nth-child(1) {
+    top: 10%;
+    left: 10%;
+}
+
+.star:nth-child(2) {
+    top: 20%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.star:nth-child(3) {
+    bottom: 15%;
+    left: 8%;
+    animation-delay: 2s;
+}
+
+.star:nth-child(4) {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 0.5s;
+}
+
+/* ANIMATIONS */
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px #ffba55);
+    }
+
+    to {
+        filter: drop-shadow(0 0 30px #ffd56b);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes teddyMove {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 30px 15px;
+        margin: 15px auto;
+        border-radius: 20px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .year {
+        font-size: clamp(65px, 19vw, 95px);
+        line-height: 1.2;
+    }
+
+    h1 {
+        font-size: clamp(24px, 7vw, 32px);
+        margin-bottom: 15px;
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    button {
+        width: 100%;
+        max-width: 280px;
+        padding: 15px 12px;
+        font-size: 14px;
+    }
+
+    #surprise {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .surprise-title {
+        font-size: 21px;
+    }
+
+    .teddy {
+        width: 240px;
+        height: 340px;
+        max-width: 100%;
+        margin: 15px auto 0;
+    }
+
+    .wish {
+        font-size: 16px;
+        padding: 0 5px;
+    }
+
+    .wish small {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .star {
+        font-size: 18px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media screen and (max-width: 360px) {
+
+    .container {
+        padding: 25px 10px;
+    }
+
+    .year {
+        font-size: 62px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .surprise-title {
+        font-size: 19px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND STARS -->
+
+<div class="star">✨</div>
+<div class="star">⭐</div>
+<div class="star">✨</div>
+<div class="star">⭐</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="small-title">
+        A NEW CHAPTER BEGINS
+    </div>
+
+    <div class="year">
+        2027
+    </div>
+
+    <h1>
+        🎉 Happy New Year 🎉
+    </h1>
+
+    <p class="message">
+        May this New Year bring you
+        endless happiness, beautiful memories,
+        amazing opportunities and success.
+        <br><br>
+        Keep smiling, keep shining,
+        and make 2027 unforgettable! 💖
+    </p>
+
+    <button
+        type="button"
+        id="surpriseBtn"
+        onclick="openSurprise()">
+        🎁 Open Your Surprise
+    </button>
+
+    <!-- SURPRISE SECTION -->
+
+    <div id="surprise">
+
+        <h2 class="surprise-title">
+            🧸 A Special Gift For You ❤️
+        </h2>
+
+        <!-- TEDDY BEAR -->
+
+        <div class="teddy" role="img"
+             aria-label="Cute teddy bear wearing a Happy New Year party hat">
+
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="torso">
+                <div class="tummy">♥</div>
+            </div>
+
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+
+            <div class="feet left"></div>
+            <div class="feet right"></div>
+
+            <div class="head">
+
+                <div class="eyes left"></div>
+                <div class="eyes right"></div>
+
+                <div class="cheek left"></div>
+                <div class="cheek right"></div>
+
+                <div class="snout">
+                    <div class="nose"></div>
+                    <div class="mouth">⌣</div>
+                </div>
+
+            </div>
+
+            <!-- HAPPY NEW YEAR HAT -->
+
+            <div class="hat">
+                <span>
+                    Happy<br>
+                    New Year
+                </span>
+            </div>
+
+            <div class="pom"></div>
+
+        </div>
+
+        <!-- FINAL MESSAGE -->
+
+        <div class="wish">
+            🧸 Sending You A Big Teddy Hug! 💖
+            <br>
+            <small>
+                "A little teddy hug to remind you that you deserve happiness, love, and beautiful moments. May 2027 be as wonderful as your smile. 💗"
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function openSurprise() {
+    const surprise = document.getElementById("surprise");
+    const button = document.getElementById("surpriseBtn");
+
+    if (surprise.style.display === "block") {
+        surprise.style.display = "none";
+        button.innerHTML = "🎁 Open Your Surprise";
+    } else {
+        surprise.style.display = "block";
+        button.innerHTML = "💖 Close Surprise";
+
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+}
+</script>
+
+</body>
+</html>
